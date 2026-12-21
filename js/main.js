@@ -1,5 +1,5 @@
 /**
- * National Service Center (NSC) - Hyderabad
+ * Satish Facilities Cleaning Services - Indore
  * Interactive Frontend JavaScript
  */
 
@@ -8,30 +8,93 @@
 
   // Comprehensive Service Data for Modals matching Reference website structure
   const SERVICES_DATA = {
-    'washing-machine': {
-      title: 'Washing Machine Repair',
-      locality: 'Doorstep Repair in Hyderabad & Secunderabad',
-      image: 'assets/images/appliances/washing-machine.jpg',
-      lead: 'Front-load, top-load and semi-automatic washing machines serviced for spin, drainage, noise, and PCB errors.',
+    'office-cleaning': {
+      title: 'Office Cleaning',
+      locality: 'Commercial & Corporate Spaces',
+      image: 'assets/images/appliances/office-cleaning.jpg',
+      lead: 'Complete workspace sanitization for corporate offices, co-working spaces, clinics, and retail showrooms.',
       problems: [
-        'Not spinning / drain jam',
-        'Abnormal heavy vibration',
-        'Water leakage from bottom',
-        'Motor & bearing issue',
-        'Motherboard / PCB error codes',
-        'Door lock stuck / not opening'
+        'Dusty workstations & desks',
+        'Smudged glass partitions & doors',
+        'Unsanitized washrooms & pantries',
+        'Stained carpets & conference rooms',
+        'Overflowing bins & odor issues',
+        'High-touch surface germs'
       ],
       checks: [
-        'Motor, drive belt and drum bearing integrity',
-        'Drain pump filter, inlet valve & water level sensor',
-        'Main PCB electronic circuit board & error code diagnostics',
-        'Door latch safety microswitch & rubber gasket seal',
-        'Electrical wiring, capacitor & grounding safety'
+        'Workstation desks, chairs, monitors & keyboards',
+        'Glass partitions, reception & conference tables',
+        'Pantry counters, sinks & microwave/fridge exteriors',
+        'Restroom fixtures, mirrors & floor disinfection',
+        'Carpet vacuuming & hard floor mopping'
+      ]
+    },
+    'house-deep-cleaning': {
+      title: 'House Deep Cleaning',
+      locality: 'Full Home Sanitization',
+      image: 'assets/images/appliances/house-deep-cleaning.jpg',
+      lead: 'Top-to-bottom intensive cleaning for every corner of your home using eco-friendly, non-toxic solutions.',
+      problems: [
+        'Stubborn kitchen grease & oil',
+        'Hard-water stains in bathrooms',
+        'Cobwebs & ceiling fan dust',
+        'Dusty sofas, mattresses & curtains',
+        'Dirty window tracks & grills',
+        'Dull tiles & grout lines'
+      ],
+      checks: [
+        'Kitchen chimney, exhaust, tiles & cabinet exteriors',
+        'Bathroom descaling, faucets, shower glass & commodes',
+        'Bedroom wardrobes, fans, lights & switchboards',
+        'Living room sofa, carpet & mattress vacuuming',
+        'Window panes, sliding tracks & balcony wash'
+      ]
+    },
+    'flats-bungalow-cleaning': {
+      title: 'Flats & Bungalow Cleaning',
+      locality: '1BHK to Luxury Villas',
+      image: 'assets/images/appliances/flats-bungalow-cleaning.jpg',
+      lead: 'Tailored cleaning packages for 1BHK/2BHK/3BHK apartments, duplexes, and independent bungalows.',
+      problems: [
+        'Post-renovation paint & cement dust',
+        'Move-in / move-out deep mess',
+        'Dirty balconies, terraces & sit-outs',
+        'Multi-floor staircases & railings',
+        'Outdoor patio & parking dust',
+        'Festive full-home makeover'
+      ],
+      checks: [
+        'Complete room-by-room dusting & wet wiping',
+        'Paint spot, sticker & cement residue removal',
+        'Balcony, terrace, parapet & grill washing',
+        'Staircase, handrail & foyer detailing',
+        'Kitchen & all bathrooms deep sanitization'
+      ]
+    },
+    'floor-cleaning': {
+      title: 'Floor Cleaning',
+      locality: 'Machine Scrubbing & Polishing',
+      image: 'assets/images/appliances/floor-cleaning.jpg',
+      lead: 'Single-disc rotary machine scrubbing, stain extraction, and mirror-shine polishing for all floor types.',
+      problems: [
+        'Dull & scratched marble floors',
+        'Blackened tile grout lines',
+        'Oil, rust & hard-water floor stains',
+        'Sticky kitchen or parking floors',
+        'Post-construction floor haze',
+        'Uneven shine on granite/vitrified tiles'
+      ],
+      checks: [
+        'Single-disc rotary machine deep scrubbing',
+        'Grout line stain & grime extraction',
+        'Marble & granite crystallization buffing',
+        'Wet vacuuming & residue-free rinsing',
+        'Final mirror-shine dry buffing'
       ]
     },
     'refrigerator': {
       title: 'Refrigerator Repair',
-      locality: 'Doorstep Repair in Hyderabad & Secunderabad',
+      locality: 'Doorstep Service in Indore',
       image: 'assets/images/appliances/refrigerator.jpg',
       lead: 'Single-door, double-door and side-by-side refrigerators serviced for cooling, cycling and noise issues.',
       problems: [
@@ -52,7 +115,7 @@
     },
     'ac': {
       title: 'Air Conditioner (AC) Service',
-      locality: 'Doorstep Repair in Hyderabad & Secunderabad',
+      locality: 'Doorstep Service in Indore',
       image: 'assets/images/appliances/ac.jpg',
       lead: 'Split, inverter and window ACs serviced for cooling loss, water leakage, power jet wash and gas refilling.',
       problems: [
@@ -73,7 +136,7 @@
     },
     'microwave': {
       title: 'Microwave Oven Repair',
-      locality: 'Doorstep Repair in Hyderabad & Secunderabad',
+      locality: 'Doorstep Service in Indore',
       image: 'assets/images/appliances/microwave.jpg',
       lead: 'Solo, grill and convection microwaves repaired for heating failure, sparking, touch panel and turntable issues.',
       problems: [
@@ -94,7 +157,7 @@
     },
     'dishwasher': {
       title: 'Dishwasher Repair & Descaling',
-      locality: 'Doorstep Repair in Hyderabad & Secunderabad',
+      locality: 'Doorstep Service in Indore',
       image: 'assets/images/appliances/dishwasher.jpg',
       lead: 'Freestanding and built-in dishwashers serviced for drainage blocks, white residue, water leaks and heating issues.',
       problems: [
@@ -173,7 +236,7 @@
     // Modal Open / Close Logic Matching Exact Fixora Style
   function openModal(serviceKey) {
     if (!quickBookModal) return;
-    const data = SERVICES_DATA[serviceKey] || SERVICES_DATA['washing-machine'];
+    const data = SERVICES_DATA[serviceKey] || SERVICES_DATA['office-cleaning'];
 
     const modalTitle = document.getElementById('modalTitle');
     const modalSubtitle = document.getElementById('modalSubtitle');
@@ -258,7 +321,7 @@
   document.querySelectorAll('[data-open-modal]').forEach(button => {
     button.addEventListener('click', function(e) {
       e.preventDefault();
-      const serviceKey = button.getAttribute('data-service') || 'washing-machine';
+      const serviceKey = button.getAttribute('data-service') || 'office-cleaning';
       openModal(serviceKey);
     });
   });
@@ -325,12 +388,12 @@
   // WhatsApp Sender
   function sendToWhatsApp(data) {
     const phone = '916300454801';
-    let text = 'Hello National Service Center Hyderabad,\n\nI want to book an appliance service:\n';
+    let text = 'Hello Satish Facilities Cleaning Services Indore,\n\nI want to book a service:\n';
     if (data.name) text += '• Name: ' + data.name + '\n';
     if (data.phone) text += '• Phone: ' + data.phone + '\n';
     if (data.appliance) text += '• Appliance: ' + data.appliance + '\n';
     if (data.brand) text += '• Brand: ' + data.brand + '\n';
-    if (data.locality) text += '• Locality / Area: ' + data.locality + ', Hyderabad\n';
+    if (data.locality) text += '• Locality / Area: ' + data.locality + ', Indore\n';
     if (data.issue) text += '• Issue / Problem: ' + data.issue + '\n';
     if (data.timeSlot) text += '• Preferred Time: ' + data.timeSlot + '\n';
     text += '\nPlease confirm technician arrival time. Thank you!';
@@ -354,7 +417,7 @@
       const timeSlot = document.getElementById('bookingTimeSlot')?.value || 'Earliest Available (Within 90 Mins)';
 
       if (!name || !phone || !appliance || !locality) {
-        alert('Please fill all required fields: Name, Phone Number, Appliance Type, and Hyderabad Locality.');
+        alert('Please fill all required fields: Name, Phone Number, Appliance Type, and Indore Locality.');
         return;
       }
 
@@ -427,46 +490,35 @@
     });
   });
 
-  // Repair Cost Estimator Calculator
+  // Cleaning Cost Estimator Calculator
   const APPLIANCE_ISSUES = {
-    'washing-machine': [
-      { name: 'Inspection & Comprehensive Diagnostics', price: 249 },
-      { name: 'Drainage Jam / Coin Trap Cleaning', price: 499 },
-      { name: 'Drum Rotation / Motor Belt Fix', price: 850 },
-      { name: 'Electronic PCB Board Repair', price: 1200 },
-      { name: 'Drum Bearing Replacement Overhaul', price: 1650 }
+    'office-cleaning': [
+      { name: 'Small Office / Studio (Up to 1,000 sq.ft)', price: 1499 },
+      { name: 'Medium Office (1,000 – 2,500 sq.ft)', price: 2999 },
+      { name: 'Large Corporate Floor (2,500+ sq.ft)', price: 4999 },
+      { name: 'Workstation & Chair Shampooing Add-on', price: 999 }
     ],
-    'refrigerator': [
-      { name: 'Inspection & Cooling Diagnosis', price: 249 },
-      { name: 'Defrost Sensor / Thermostat Renewal', price: 550 },
-      { name: 'Eco Refrigerant Gas Refill & Leak Fix', price: 1400 },
-      { name: 'Inverter Compressor Starter Kit', price: 950 },
-      { name: 'Main Power PCB Repair', price: 1350 }
+    'house-deep-cleaning': [
+      { name: '1 BHK Full House Deep Cleaning', price: 2499 },
+      { name: '2 BHK Full House Deep Cleaning', price: 3499 },
+      { name: '3 BHK Full House Deep Cleaning', price: 4499 },
+      { name: 'Kitchen + Bathroom Deep Cleaning Combo', price: 1799 }
     ],
-    'ac': [
-      { name: 'Standard Inspection & Diagnostic Check', price: 249 },
-      { name: 'Power Jet Foam Deep Cleaning (Indoor + Outdoor)', price: 599 },
-      { name: 'R32 / R410A Copper Gas Leak Test & Top-up', price: 1600 },
-      { name: 'Dual Capacitor & Blower Motor Repair', price: 850 },
-      { name: 'Inverter Logic PCB Module Repair', price: 1500 }
+    'flats-bungalow-cleaning': [
+      { name: '2 BHK / 3 BHK Flat Move-in Cleaning', price: 2999 },
+      { name: 'Duplex / 4 BHK Apartment Cleaning', price: 5499 },
+      { name: 'Independent Bungalow / Villa Cleaning', price: 6999 },
+      { name: 'Post-Renovation Heavy Dust Cleanup', price: 3999 }
     ],
-    'microwave': [
-      { name: 'Inspection & High-Voltage Diagnosis', price: 249 },
-      { name: 'Turntable Motor & Roller Ring Replacement', price: 450 },
-      { name: 'Touch Membrane Keypad Repair', price: 650 },
-      { name: 'Magnetron Heating Tube Renewal', price: 1100 },
-      { name: 'High Voltage Diode & Capacitor Fix', price: 750 }
-    ],
-    'dishwasher': [
-      { name: 'Inspection & System Diagnostics', price: 249 },
-      { name: 'Drainage Filter & Impeller De-clog', price: 550 },
-      { name: 'Spray Arm Alignment & Descaling Cycle', price: 450 },
-      { name: 'Heating Element & Thermostat Swap', price: 1250 },
-      { name: 'Circulation Wash Motor Overhaul', price: 1750 }
+    'floor-cleaning': [
+      { name: 'Tile & Grout Machine Scrubbing (Up to 1,000 sq.ft)', price: 999 },
+      { name: 'Marble / Granite Buffing & Polishing', price: 1999 },
+      { name: 'Parking / Outdoor Area Pressure Wash', price: 1299 },
+      { name: 'Full Home Floor Deep Scrubbing (1,500+ sq.ft)', price: 2499 }
     ]
   };
 
-  let currentApp = 'washing-machine';
+  let currentApp = 'office-cleaning';
   const calcAppButtons = document.querySelectorAll('#calcApplianceGrid .calc-app-btn');
   const calcSelect = document.getElementById('calcIssueSelect');
   const calcTotalEl = document.getElementById('calcTotal');
@@ -526,14 +578,14 @@
     btn.addEventListener('click', () => {
       calcAppButtons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      currentApp = btn.getAttribute('data-app') || 'washing-machine';
+      currentApp = btn.getAttribute('data-app') || 'office-cleaning';
       updateCalculatorIssues(currentApp);
     });
   });
 
   if (calcSelect) {
     calcSelect.addEventListener('change', calculateEstimate);
-    updateCalculatorIssues('washing-machine');
+    updateCalculatorIssues('office-cleaning');
   }
 
   // Scroll reveal observer
@@ -560,4 +612,53 @@
   const yearSpan = document.getElementById('currentYear');
   if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
+})();
+
+
+// Interactive Before & After Cleaning Transformation Slider
+(function () {
+  const slider = document.getElementById('baSlider');
+  const overlay = document.getElementById('baBeforeOverlay');
+  const handle = document.getElementById('baHandle');
+  if (!slider || !overlay || !handle) return;
+
+  const container = slider.querySelector('.ba-image-container');
+  let isDragging = false;
+
+  const updatePosition = (clientX) => {
+    const rect = container.getBoundingClientRect();
+    let pct = ((clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(5, Math.min(95, pct));
+    overlay.style.width = pct + '%';
+    handle.style.left = pct + '%';
+    handle.setAttribute('aria-valuenow', Math.round(pct));
+  };
+
+  container.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    updatePosition(e.clientX);
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    updatePosition(e.clientX);
+  });
+
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+
+  container.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    if (e.touches[0]) updatePosition(e.touches[0].clientX);
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    if (!isDragging || !e.touches[0]) return;
+    updatePosition(e.touches[0].clientX);
+  }, { passive: true });
+
+  window.addEventListener('touchend', () => {
+    isDragging = false;
+  });
 })();

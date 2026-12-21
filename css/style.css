@@ -3,29 +3,29 @@
    ========================================================================== */
 
 :root {
-  /* Brand Core */
-  --color-primary: #315548;
-  --color-primary-dark: #233e34;
-  --color-primary-light: #edf3f0;
-  --color-primary-subtle: #f4f8f5;
-  --color-primary-rgb: 49, 85, 72;
+  /* Brand Core — Satish Facilities Cleaning Services */
+  --color-primary: #0F4C97;
+  --color-primary-dark: #0B2C5D;
+  --color-primary-light: #EAF2FB;
+  --color-primary-subtle: #F4F8FD;
+  --color-primary-rgb: 15, 76, 151;
 
-  --color-accent: #B96736;
-  --color-accent-dark: #9c5228;
-  --color-accent-light: #fdf2eb;
-  --color-accent-rgb: 185, 103, 54;
+  --color-accent: #1B8A35;
+  --color-accent-dark: #146827;
+  --color-accent-light: #EAF7ED;
+  --color-accent-rgb: 27, 138, 53;
 
-  --color-charcoal: #262D2A;
-  --color-charcoal-muted: #57625D;
-  --color-charcoal-light: #7E8C86;
+  --color-charcoal: #0F172A;
+  --color-charcoal-muted: #475569;
+  --color-charcoal-light: #64748B;
 
-  --color-sage: #8C998D;
-  --color-sage-light: #E4ECE5;
-  --color-border: #E1E8E2;
-  --color-border-hover: #BFCDC1;
+  --color-sage: #64748B;
+  --color-sage-light: #E2E8F0;
+  --color-border: #DCE5F0;
+  --color-border-hover: #B8C9DF;
 
-  --color-ivory: #F9F7F2;
-  --color-ivory-dark: #ECE8DE;
+  --color-ivory: #F8FAFC;
+  --color-ivory-dark: #EFF4F9;
   --color-white: #FFFFFF;
 
   --color-whatsapp: #25D366;
@@ -682,15 +682,29 @@ button, input, select, textarea {
   transform: scale(1.01);
 }
 
+.hero-video--mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .hero-video--desktop {
+    display: none;
+  }
+
+  .hero-video--mobile {
+    display: block;
+  }
+}
+
 .hero-bg-overlay {
   position: absolute;
   inset: 0;
-  /* Ultra-clean vignette overlay that leaves the background vibrant & distinct */
+  /* Light vignette overlay so the background video stays clearly visible */
   background: radial-gradient(
     ellipse at center,
-    rgba(251, 249, 244, 0.45) 0%,
-    rgba(251, 249, 244, 0.65) 60%,
-    rgba(251, 249, 244, 0.88) 100%
+    rgba(251, 249, 244, 0.22) 0%,
+    rgba(251, 249, 244, 0.38) 60%,
+    rgba(251, 249, 244, 0.62) 100%
   );
 }
 
@@ -988,10 +1002,10 @@ button, input, select, textarea {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .services-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
   }
 }
 
@@ -2800,4 +2814,299 @@ button, input, select, textarea {
   .fixora-modal__actions {
     flex-direction: column;
   }
+}
+
+
+/* Interactive Before & After Cleaning Transformation Slider */
+.before-after-section {
+  padding: 72px 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.ba-slider-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg, 16px);
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+  border: 1px solid var(--color-border, #e2e8f0);
+}
+
+.ba-image-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.ba-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.ba-img--after {
+  filter: saturate(1.15) contrast(1.05) brightness(1.04);
+}
+
+.ba-before-overlay {
+  position: absolute;
+  inset: 0;
+  width: 50%;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.ba-before-overlay .ba-img--before {
+  width: 100%;
+  max-width: none;
+  filter: sepia(0.35) brightness(0.72) contrast(0.88) saturate(0.65);
+}
+
+.ba-label {
+  position: absolute;
+  top: 16px;
+  z-index: 4;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
+.ba-label--before {
+  left: 16px;
+  background: rgba(15, 23, 42, 0.75);
+  color: #f8fafc;
+}
+
+.ba-label--after {
+  right: 16px;
+  background: rgba(16, 185, 129, 0.9);
+  color: #ffffff;
+}
+
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ba-handle-line {
+  flex: 1;
+  width: 3px;
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.35);
+}
+
+.ba-handle-knob {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--color-primary, #0f4c81);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+  border: 2px solid var(--color-primary, #0f4c81);
+}
+
+
+/* Live Video Showcase Section */
+.video-showcase-section {
+  padding: 72px 0;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+}
+
+.video-showcase-section .section-tag {
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.video-showcase-section .section-title {
+  color: #ffffff;
+}
+
+.video-showcase-section .section-subtitle {
+  color: #cbd5e1;
+}
+
+.video-showcase-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .video-showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+}
+
+.video-showcase-card {
+  position: relative;
+  border-radius: var(--radius-lg, 16px);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.video-showcase-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.video-showcase-card:hover .video-showcase-player {
+  transform: scale(1.04);
+}
+
+.video-showcase-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.05) 35%, rgba(15, 23, 42, 0.85) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+}
+
+.video-showcase-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.9);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.video-showcase-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+
+/* Agency-style Editorial Why-Us & Connected Process Timeline */
+.why-us-section .features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .why-us-section .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 32px;
+  }
+}
+
+.why-us-section .feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  text-align: left;
+  padding: 20px 22px;
+  background: transparent;
+  border: none;
+  border-left: 3px solid var(--color-primary, #0f4c81);
+  border-radius: 0 12px 12px 0;
+  box-shadow: none;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.why-us-section .feature-card:hover {
+  background: #f8fafc;
+  transform: translateX(4px);
+}
+
+.why-us-section .feature-icon-wrap {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border-radius: 10px;
+}
+
+.why-us-section .feature-card__title {
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+}
+
+.why-us-section .feature-card__desc {
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.process-section .process-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .process-section .process-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .process-section .process-grid::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: linear-gradient(90deg, #0f4c81, #10b981);
+    z-index: 0;
+  }
+}
+
+.process-section .process-step {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0 12px;
+  text-align: center;
+}
+
+.process-section .step-badge {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  font-size: 1rem;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.22);
 }
